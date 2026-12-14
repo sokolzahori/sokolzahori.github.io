@@ -42,7 +42,7 @@ html{scroll-padding-top:80px}section{padding:64px 0}.view[hidden]{display:none}
   <a class="brand" href="#domu"><img src="img/logo.png" alt="Znak TJ Sokol Záhoří"><span>TJ Sokol <b>Záhoří</b></span></a>
   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
   <nav class="menu" id="menu">
-   <a href="#domu">Úvod</a><a href="#tymy">Týmy</a><a href="#treninky">Tréninky</a><a href="#fotogalerie">Fotogalerie</a><a href="#historie">Historie</a><a href="#areal">Areál</a><a href="#kontakt">Kontakt</a>
+   <a href="#domu">Úvod</a><a href="#aktuality">Aktuálně</a><a href="#tymy">Týmy</a><a href="#treninky">Tréninky</a><a href="#fotogalerie">Fotogalerie</a><a href="#historie">Historie</a><a href="#areal">Areál</a><a href="#kontakt">Kontakt</a>
   </nav>
  </div>
 </header>
@@ -97,6 +97,22 @@ html{scroll-padding-top:80px}section{padding:64px 0}.view[hidden]{display:none}
 </div>
 
 <style>
+.akt{padding:48px 0}
+.akt .row{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;margin-top:22px}
+.poster{padding:0;border:0;background:var(--card);border-radius:10px;overflow:hidden;cursor:zoom-in;text-align:left;color:inherit;font:inherit;display:flex;flex-direction:column}
+.poster img{width:100%;aspect-ratio:795/1125;object-fit:cover;display:block}
+.poster span{display:block;padding:12px 14px;font:700 19px/1.2 "Barlow Condensed",sans-serif}
+.poster small{display:block;font:500 14px Barlow,sans-serif;color:var(--mut);margin-top:2px}
+</style>
+<section class="akt" id="aktuality">
+ <div class="wrap">
+  <div class="row"><h2 style="margin:0">Aktuálně v klubu</h2><span class="intro">Kliknutím plakát zvětšíte.</span></div>
+  <div class="posters" id="posters"></div>
+ </div>
+</section>
+
+<style>
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:28px}
 .team{background:var(--card);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;border-top:6px solid var(--k)}
 :root:not([data-theme=light]) .team{border-top-color:light-dark(var(--k),var(--y))}
@@ -118,6 +134,7 @@ html{scroll-padding-top:80px}section{padding:64px 0}.view[hidden]{display:none}
 <style>
 .tr{background:var(--k);color:#fff}
 .tr .intro{color:#bbb}
+.zima{display:inline-block;margin:18px 0 0;background:var(--y);color:var(--k);font-weight:700;font-size:18px;padding:12px 18px;border-radius:8px}
 .scale{display:grid;grid-template-columns:110px minmax(0,1fr);margin-top:28px;font-size:14px;color:#999}
 .scale .ticks{display:flex;justify-content:space-between}
 .day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0;padding:14px 0;border-top:1px solid #333}
@@ -131,7 +148,8 @@ html{scroll-padding-top:80px}section{padding:64px 0}.view[hidden]{display:none}
 <section class="tr" id="treninky">
  <div class="wrap">
   <h2>Kdy trénujeme</h2>
-  <p class="intro">Nové hráče a děti rádi uvidíme na kterémkoli tréninku. Stačí přijít na hřiště a ozvat se trenérovi.</p>
+  <p class="intro">Nové hráče a děti rádi uvidíme na kterémkoli tréninku. Stačí přijít a ozvat se trenérovi.</p>
+  <p class="zima">❄ Přes zimu trénují naše týmy v tělocvičně ZŠ Záhoří.</p>
   <div class="scale"><span></span><div class="ticks"><span>16:00</span><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span></div></div>
   <div id="days"></div>
  </div>
@@ -324,6 +342,11 @@ const gals={'a-tym':['A tým',3],'b-tym':['B tým',3],'dorost':['Dorost',2],'pri
 const pics=k=>Array.from({length:gals[k][1]},(_,i)=>'img/foto/'+k+'/'+String(i+1).padStart(2,'0')+'.jpg');
 const thumb=u=>u;
 const galHTML=k=>`<div class="gal">${pics(k).map((u,i)=>`<button data-g="${k}" data-i="${i}" aria-label="${gals[k][0]}, fotka ${i+1}"><img src="${thumb(u)}" alt="" loading="lazy"></button>`).join('')}</div>`;
+const posters=[
+ // Nový plakát: přidat řádek nahoru. Po datu "do" se sám skryje.
+ {img:'img/plakaty/2026-12-silvestrovsky-fotbal.jpg',title:'Silvestrovský fotbal: starý proti mladým',info:'31. 12. 2026 od 10:30',do:'2026-12-31'},
+ {img:'img/plakaty/2027-01-nabor.jpg',title:'Lednový nábor mladých fotbalistů',info:'Od 14. 1. 2027, každý čtvrtek v tělocvičně ZŠ Záhoří',do:'2027-03-31'}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ext=u=>`<a class="btn" href="${u}" target="_blank" rel="noopener">Tabulka a výsledky ↗</a>`;
 
@@ -359,6 +382,14 @@ function route(){
  for(const a of menu.querySelectorAll('a'))a.toggleAttribute('aria-current',!!(a.getAttribute('href')==='#'+h||(t&&a.getAttribute('href')==='#tymy')));
  menu.classList.remove('open');burger.setAttribute('aria-expanded','false');
 }
+{const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ const act=posters.filter(p=>!p.do||p.do>=today);
+ if(!act.length)document.getElementById('aktuality').hidden=true;
+ document.getElementById('posters').innerHTML=act.map((p,i)=>`<button class="poster" data-p="${i}"><img src="${p.img}" alt="${esc(p.title)}"><span>${esc(p.title)}<small>${esc(p.info)}</small></span></button>`).join('');
+ document.getElementById('posters').addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;
+  lbs.innerHTML=act.map(p=>`<figure><img src="${p.img}" alt="${esc(p.title)}"></figure>`).join('');
+  try{lb.showModal()}catch(_){lb.setAttribute('open','')}
+  lbs.children[+b.dataset.p].scrollIntoView({block:'nearest',inline:'start'});});}
 document.getElementById('allgal').innerHTML=Object.keys(gals).map(k=>`<h3 class="galh">${gals[k][0]}</h3>${galHTML(k)}`).join('');
 document.getElementById('arealgal')&&(document.getElementById('arealgal').innerHTML=galHTML('areal'));
 const lb=document.getElementById('lb'),lbs=document.getElementById('lbs');
