@@ -271,6 +271,36 @@ dialog.lb::backdrop{background:rgba(0,0,0,.9)}
 
 <div class="view" id="v-historie" hidden>
 <style>
+.hg{background:var(--k);color:#fff;padding:48px 0}
+.hg h2{color:#fff}.hg .intro{color:#bbb}
+.hgl{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0 8px;font-weight:600;font-size:15px}
+.hgl i{display:inline-block;width:22px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.hgc{overflow-x:auto;padding-bottom:6px}
+.hgc svg{display:block;min-width:760px;width:100%;height:auto}
+.hgc text{font:13px Barlow,sans-serif;fill:#aaa}
+.hgc .lv{font:700 14px "Barlow Condensed",sans-serif;fill:#ddd}
+.hgc circle{cursor:pointer}
+.hgm{display:none;color:#999;font-size:14px;margin:0 0 6px}@media(max-width:760px){.hgm{display:block}}
+.hgi{min-height:28px;margin-top:10px;color:var(--y);font-weight:600}
+.hgt{margin-top:22px}.hgt summary{cursor:pointer;font-weight:700;color:var(--y);min-height:44px;display:flex;align-items:center}
+.hgt table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+.hgt th,.hgt td{text-align:left;padding:6px 8px;border-bottom:1px solid #2a2a2a;vertical-align:top}
+.hgt th{color:#999;font-weight:600}
+.hgt .nb{color:#777}
+</style>
+<section class="hg">
+ <div class="wrap">
+  <a href="#domu" style="font-weight:600;text-decoration:none;color:#bbb">← Zpět na úvod</a>
+  <h2 style="margin-top:14px">Kde jsme hráli: 1961–2026</h2>
+  <p class="intro">Soutěže A a B týmu mužů v každé sezóně. Body ukazují konečné umístění; najeďte na ně myší nebo na ně klepněte. U sezón, kde se konečná tabulka nedochovala, víme jen soutěž.</p>
+  <div class="hgl"><span><i style="background:#f5c400"></i>A tým</span><span><i style="background:#fff"></i>B tým</span><span style="color:#999;font-weight:500">○ nedohraná sezóna (covid)</span></div>
+  <p class="hgm">Graf posunete prstem do strany.</p><div class="hgc"><svg id="hgs" viewBox="0 0 1000 330" role="img" aria-label="Graf soutěží A a B týmu TJ Sokol Záhoří od roku 1961 do 2026"></svg></div>
+  <div class="hgi" id="hgi" aria-live="polite">A tým: nejvýš v krajském přeboru 1984–1986.</div>
+  <details class="hgt"><summary>Všechny sezóny v tabulce</summary><div class="scroll"><table class="stack"><thead><tr><th>Sezóna</th><th>A tým</th><th>B tým</th></tr></thead><tbody id="hgtb"></tbody></table></div></details>
+  <p class="intro" style="font-size:14px;margin-top:16px">Zdroje: historické tabulky a kronika klubu (1961–2010), tabulky soutěží na vysledky.com, Písecký deník a zprávy OFS Písek.</p>
+ </div>
+</section>
+<style>
 .ht{max-width:760px}.ht h3{margin-top:1.6em;color:light-dark(var(--k),var(--y))}
 .ht p{margin:0 0 1em}
 </style>
@@ -405,6 +435,35 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(-1);if(e.key==='Arro
 if(FB){for(const id of ['fblink','fblink2'])document.getElementById(id).href=FB;
  document.getElementById('fbbox').innerHTML=`<iframe title="Facebook TJ Sokol Záhoří" src="https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FB)}&tabs=timeline&width=500&height=640&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true" loading="lazy" allow="encrypted-media"></iframe>`;}
 else document.getElementById('fbbox').innerHTML='<p style="padding:24px;margin:0">Sem se načte náhled příspěvků z facebookové stránky klubu.</p>';
+
+{
+const LV=['IV. třída','III. třída','Okresní přebor','I.B třída','I.A třída','Krajský přebor'];
+const A={},B={};
+const put=(o,a,b,l)=>{for(let y=a;y<=b;y++)o[y]={l}};
+put(A,1961,1961,1);put(A,1962,1965,2);put(A,1966,1972,3);put(A,1973,1983,4);put(A,1984,1985,5);put(A,1986,1988,4);put(A,1989,2015,3);put(A,2016,2022,2);put(A,2023,2023,1);put(A,2024,2025,2);
+const ap={1961:'1.|postup',1965:'1.|postup do I.B',1972:'|postup do I.A',1982:'3/14',1983:'1/12|postup do krajského přeboru',1985:'12/12|sestup',1988:'12/12|sestup',1990:'5/14',1991:'2/14',1993:'4/14',1994:'6/14',1995:'3/14',1996:'3/14',1997:'7/14',1998:'4/14',1999:'4/14',2000:'3/14',2001:'4/14',2002:'3/14',2003:'4/14',2004:'2/14',2005:'2/13',2006:'4/14',2007:'2/14',2008:'7/14',2009:'7/14',2010:'6/14',2011:'6/14',2012:'3/14',2013:'11/14',2014:'13/14',2015:'14/14|sestup',2016:'5/14',2017:'6/13',2018:'10/14',2019:'6/14|c',2020:'10/14|c',2021:'11/14',2022:'14/14|sestup',2023:'2/12|postup',2024:'6/14',2025:'12/14'};
+put(B,2005,2005,0);put(B,2006,2020,1);put(B,2024,2025,1);
+const bp={2005:'1/14|postup',2006:'3/12',2007:'8/12',2008:'10/12',2009:'5/12',2010:'5/12',2011:'8/12',2012:'7/12',2013:'2/11',2014:'10/12',2015:'2/8',2016:'8/12',2017:'9/11',2018:'9/11',2019:'10/13|c',2020:'8/11|c',2024:'12/13',2025:'9/11'};
+for(const[y,v]of Object.entries(ap))A[y].p=v;for(const[y,v]of Object.entries(bp))B[y].p=v;
+const y0=1961,y1=2025,W=1000,H=330,L=118,R=12,T=14,Bt=40;
+const x=y=>L+(y-y0+.5)*(W-L-R)/(y1-y0+1),yy=l=>T+(5-l)*(H-T-Bt)/5;
+const ses=y=>y+'/'+String((y+1)%100).padStart(2,'0');
+const fmt=(t,y,o)=>{const[p,n]=(o.p||'').split('|');return t+' '+ses(y)+': '+LV[o.l]+(p?', '+(p.includes('/')?p.replace('/',' . místo z ').replace(' .','.'):p+' místo'):'')+(n&&n!=='c'?' – '+n:'')+(n==='c'?' (nedohráno, covid)':'')};
+let g='';
+for(let l=0;l<=5;l++)g+=`<line x1="${L}" x2="${W-R}" y1="${yy(l)}" y2="${yy(l)}" stroke="#2a2a2a"/><text class="lv" x="${L-10}" y="${yy(l)+5}" text-anchor="end">${LV[l]}</text>`;
+for(let y=1965;y<=2025;y+=5)g+=`<text x="${x(y)}" y="${H-14}" text-anchor="middle">${y}</text>`;
+const path=(o,c,w)=>{let d='',prev=null;for(let y=y0;y<=y1;y++){const v=o[y];if(!v){prev=null;continue}const X0=x(y)-(W-L-R)/(y1-y0+1)/2,X1=X0+(W-L-R)/(y1-y0+1);d+=(prev===null?`M${X0},${yy(v.l)}`:`L${X0},${yy(prev)}L${X0},${yy(v.l)}`)+`L${X1},${yy(v.l)}`;prev=v.l}return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`};
+g+=path(B,'#ffffff',3)+path(A,'#f5c400',4);
+const dots=(o,c,t)=>Object.entries(o).filter(([y,v])=>v.p).map(([y,v])=>{const cv=(v.p||'').endsWith('|c');return `<circle cx="${x(+y)}" cy="${yy(v.l)+(t==='B'?0:0)}" r="5.5" fill="${cv?'#121212':c}" stroke="${c}" stroke-width="2" tabindex="0" data-t="${fmt(t==='A'?'A tým':'B tým',+y,v)}"><title>${fmt(t==='A'?'A tým':'B tým',+y,v)}</title></circle>`}).join('');
+g+=dots(B,'#ffffff','B')+dots(A,'#f5c400','A');
+const svg=document.getElementById('hgs');svg.innerHTML=g;
+const info=document.getElementById('hgi');
+const show=e=>{const c=e.target.closest('circle');if(c)info.textContent=c.dataset.t};
+svg.addEventListener('mouseover',show);svg.addEventListener('click',show);svg.addEventListener('focusin',show);
+const cell=(o,y)=>{const v=o[y];if(!v)return y>=2005&&o===B?'<span class="nb">nehrál</span>':(o===B?'':'');const[p,n]=(v.p||'').split('|');return LV[v.l]+(p?` – <b>${p.includes('/')?p.replace('/','. z '):p}</b>`:'')+(n&&n!=='c'?`, ${n}`:'')+(n==='c'?', nedohráno':'')};
+let rows='';for(let y=y1;y>=y0;y--)rows+=`<tr><td>${ses(y)}</td><td>${cell(A,y)}</td><td>${cell(B,y)}</td></tr>`;
+document.getElementById('hgtb').innerHTML=rows;
+}
 addEventListener('hashchange',route);route();
 }
 </script>
